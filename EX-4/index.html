@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="dashboard">
+    <header class="header">
+      <h1>Dashboard</h1>
+    </header>
+
+    <aside class="sidebar">
+      <ul>
+        <li><button onclick="showContent('overview')">Overview</button></li>
+        <li><button onclick="showContent('reports')">Reports</button></li>
+        <li><button onclick="showContent('analytics')">Analytics</button></li>
+      </ul>
+    </aside>
+
+    <main class="main">
+      <section class="content" id="content">
+        <h2>Welcome</h2>
+        <p>Select a section from the sidebar.</p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>© 2025 Interactive Dashboard</p>
+    </footer>
+  </div>
+
+  <script>
+  function showContent(section) {
+    const content = document.getElementById('content');
+    if (section === 'overview') {
+      content.innerHTML = `
+        <h2>Overview</h2>
+        <div class="cards">
+          <div class="card">📊 Total Users: 1200</div>
+          <div class="card">💰 Revenue: $45K</div>
+          <div class="card">📈 Growth: 12%</div>
+        </div>
+      `;
+    } else if (section === 'reports') {
+      content.innerHTML = `
+        <h2>Reports</h2>
+        <table class="report-table">
+          <tr><th>Month</th><th>Sales</th><th>Expenses</th></tr>
+          <tr><td>Jan</td><td>$10K</td><td>$4K</td></tr>
+          <tr><td>Feb</td><td>$12K</td><td>$5K</td></tr>
+          <tr><td>Mar</td><td>$15K</td><td>$6K</td></tr>
+          <tr><td>Apr</td><td>$9K</td><td>$3K</td></tr>
+        </table>
+      `;
+    } else if (section === 'analytics') {
+      content.innerHTML = `
+        <h2>Analytics</h2>
+        <div class="chart">
+          <div class="bar" style="height: 80%;">Jan</div>
+          <div class="bar" style="height: 60%;">Feb</div>
+          <div class="bar" style="height: 40%;">Mar</div>
+          <div class="bar" style="height: 70%;">Apr</div>
+        </div>
+      `;
+    }
+  }
+</script>
+</body>
+</html>
